@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#173c32">
   <meta name="description" content="Your meals, made clearer. A private food diary with source-backed nutrition and honest photo estimates.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev https://world.openfoodfacts.org; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
   <title>JD Food Tracker</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <div id="update-banner" hidden><span>A new version is ready. Your saved meals will stay.</span><button id="update-now">Update app</button><button id="update-later" aria-label="Dismiss update">×</button></div>
+  <div id="update-banner" hidden><span>A new version is ready. Your saved meals and draft will stay.</span><button id="update-now">Update app</button><button id="update-later" aria-label="Dismiss update">×</button></div>
   <dialog id="food-dialog"><div id="food-dialog-body"></div></dialog>
 </body>
 </html>
