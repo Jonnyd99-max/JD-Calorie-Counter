@@ -8,7 +8,13 @@ GitHub Pages URL after deployment: https://jonnyd99-max.github.io/JD-Calorie-Cou
 
 The static frontend has no API keys. It uses IndexedDB to save meal photos, ingredients, exact nutrition source records, favourites and follow-up notes on the current device. Nothing uploads when saving meals. Data is browser-specific; export JSON backups regularly.
 
-Navigation: Today, Add meal, History, Settings. Food matches and quantities have separate confirmation states. AI proposals require a user-selected nutrition source; no nutrition values come from AI. Add missed oil, sauces and drinks as separate ingredients. All quantities are edible grams. Changing preparation requires changing the matched database record.
+Navigation: Today, Add meal, History, Settings.
+
+Non-AI improvements (Dec 2026): optional daily calorie/protein goal (unset by default — no target is imposed) with remaining-today on Today and 7/14/28-day averages plus a daily chart in History (averages cover logged days only); quick-repeat recent/frequent foods and copy-previous-day; saved label/barcode foods library; barcode lookup via Open Food Facts (free, crowd-sourced — values must be confirmed against the packet label before use; camera scanning where `BarcodeDetector` is available, manual entry otherwise; only the barcode number is sent to Open Food Facts); UK search synonyms (mince, crisps, courgette, …), typo-tolerant fuzzy matching and recent-first ranking; weight logging in stone/pounds or kg with history; draft autosave to IndexedDB with restore on reload; backup reminder, CSV meal export alongside JSON backup; dark mode (match phone / light / dark) and 16 px inputs; opt-in "remember token on this device" (default remains session-only).
+
+UK CoFID generic data was considered and deliberately not vendored: it would duplicate most USDA generics, add a second provenance/licensing surface, and bloat the offline bundle. UK packaged foods are covered by barcode/label entry, and UK generic names are covered by search synonyms.
+
+Backups are version 2 (meals, weight history, saved foods); version 1 backups still import. Import **merges by ID**: matching entries are replaced, entries only on this device are kept. It never wipes the diary. IndexedDB is version 2; upgrading only adds stores (`kv`, `weights`, `customFoods`) and never touches existing meals. Food matches and quantities have separate confirmation states. AI proposals require a user-selected nutrition source; no nutrition values come from AI. Add missed oil, sauces and drinks as separate ingredients. All quantities are edible grams. Changing preparation requires changing the matched database record.
 
 ### Install on Android
 
@@ -46,7 +52,7 @@ Requires a Cloudflare account with Workers/Durable Objects enabled, and an OpenA
 1. Install Wrangler in a temporary/local tool directory and authenticate using its browser login. Use Workers Free for personal volume; do not upgrade a paid plan without approval.
 2. Deploy `backend/wrangler.jsonc`: `wrangler deploy --config backend/wrangler.jsonc`. SQLite Durable Objects are included in the Worker configuration.
 3. The approved ignored `.env.local` holds `OPENAI_API_KEY`. Set `WRANGLER_CLI` to Wrangler's `bin/wrangler.js` and run `node scripts/provision-backend.mjs`. It generates a random personal token locally and uploads the API key/hash through stdin. It never prints secrets.
-4. Enter the resulting HTTPS `workers.dev` URL and **PERSONAL_ACCESS_TOKEN** from your local ignored file in frontend **Settings**. The access token is kept in sessionStorage, not backups. This is a backend token, not an OpenAI key. Lock analysis when finished.
+4. Enter the resulting HTTPS `workers.dev` URL and **PERSONAL_ACCESS_TOKEN** from your local ignored file in frontend **Settings**. The access token is kept in sessionStorage by default, not in backups; Settings offers an opt-in to remember it in localStorage on that device instead. This is a backend token, not an OpenAI key. Lock analysis when finished.
 5. Check **Save & test connection** before trying a photo. To revoke access, rotate the personal token/hash; to revoke provider access, revoke the OpenAI project key.
 
 No backend is provisioned just by publishing the frontend. Manual search, labels, saved meals and backups work without it. Do not claim AI is live until authenticated production analysis has been tested.

@@ -11,7 +11,7 @@ Protected backend: https://jd-food-api.jd-food-tracker.workers.dev
 - Production GitHub Actions build and Pages deployment succeeded. Worker deployed with server-side secrets and a SQLite Durable Object limiter.
 - Production backend health: no credentials → 401; personal token → 200; unrelated browser origin → 403.
 - Browser: selected cooked long-grain rice, entered 200 g, confirmed food identity, saved a favourite and observed 260 kcal. Edited to 150 g and observed 195 kcal. Source record and macros retained.
-- Browser: exported the real IndexedDB test entry to JSON, imported it through the app, confirmed replacement and verified restored history/favourite.
+- Browser: exported the real IndexedDB test entry to JSON, imported it through the app, confirmed the merge import (matching entries replaced, other entries kept) and verified restored history/favourite. (Wording corrected Dec 2026: import has always merged by ID; it does not replace the whole diary.)
 - Browser: installed a changed service worker through the app's update button and verified the 150 g/195 kcal saved entry survived.
 - Browser: stopped the local HTTP server, reloaded the app from its cache, opened the saved meal and reused its ingredients offline.
 - Browser: selected a PNG control image with the file picker; on-device processing displayed a JPEG review image without sending it to AI.
@@ -43,3 +43,10 @@ Sources:
 - https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing
 
 Private phone-connection details are in the local ignored `PRIVATE-BACKEND-ACCESS.txt`. Keep that file private. Enter its backend token in Settings, never the OpenAI key.
+
+## Non-AI improvements — 26 December 2026
+
+- 35 automated tests (34 pass, 1 pre-existing dataset skip): previous suite plus UK synonyms, fuzzy search, recent-first ranking, period averages ignoring unlogged days, goal progress, quick-repeat/copy-day cloning, stone/pounds conversion, barcode check digits, Open Food Facts mapping (missing nutrients stay unavailable), CSV escaping, backup reminder, backup v2 round-trip and v1 import compatibility.
+- Headless Chrome (390 × 844) against the built `dist/`: set a 2,000 kcal / 150 g protein goal; searched "beef mince cooked" (UK synonym) and logged 200 g; reloaded mid-draft and confirmed the autosaved draft restored with name and grams; saved the meal and saw goal remaining plus quick-repeat; quick-repeat re-added the food at its last grams; barcode manual entry with Open Food Facts stubbed at the network layer (no live calls in tests) showed the confirm-against-label step and added the food; logged 17 st 4 lb and saw it with 7-day averages/chart; dark mode toggled and inputs measured 16 px; copy-previous-day copied a seeded meal to today.
+- Migration: seeded a version-1 IndexedDB diary, loaded the new build, and confirmed the meal survived the upgrade to DB version 2 with the new stores present; offline reload from the service-worker cache still showed the meal.
+- Not tested: real Android handset (camera barcode scanning, install, update prompt), live Open Food Facts responses, and photo AI (unchanged; still blocked on API credit as above).
